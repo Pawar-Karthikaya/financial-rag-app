@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Q&A System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Document Q&A</h1>
+            <p class="subtitle">Upload reports and get answers based strictly on their content</p>
+        </header>
+
+        <!-- Card 1: Document Upload -->
+        <main class="card">
+            <h2>Upload Document</h2>
+            <div class="form-group">
+                <div class="file-dropzone" id="fileDropzone">
+                    <input type="file" id="fileInput" accept=".txt,.pdf">
+                    <p class="file-label-text">Drag and drop your file here, or click to browse</p>
+                    <p class="file-label-text" style="font-size: 0.8rem; margin-top: 4px;">Supports PDF and TXT documents</p>
+                    <div class="file-name-display" id="fileNameDisplay"></div>
+                </div>
+                
+                <button id="uploadBtn" class="primary">Upload Document</button>
+            </div>
+
+            <!-- Uploading Spinner -->
+            <div id="uploadProgress" class="spinner-container hidden">
+                <div class="spinner"></div>
+                <div class="status-text">Processing and indexing document...</div>
+            </div>
+
+            <!-- Successful Upload State -->
+            <div id="uploadSuccess" class="success-container hidden">
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+                <div id="uploadStatusText" class="status-text success">Document uploaded successfully</div>
+            </div>
+
+            <!-- Error State -->
+            <div id="uploadError" class="status-text error hidden"></div>
+        </main>
+
+        <!-- Card 2: Q&A Section (Hidden until document is uploaded) -->
+        <section id="qaSection" class="card hidden">
+            <h2>Ask a Question</h2>
+            <div class="form-group">
+                <input type="text" id="questionInput" placeholder="What is this document about?">
+                <button id="askBtn" class="primary">Search Document</button>
+            </div>
+
+            <!-- Searching loader -->
+            <div id="searchingProgress" class="searching-container hidden">
+                <div class="searching-dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <div class="status-text">Searching document content...</div>
+            </div>
+
+            <!-- Q&A Results Area -->
+            <div id="resultSection" class="result-section hidden">
+                <div class="answer-header">Answer</div>
+                <div id="answerArea" class="answer-body"></div>
+                <div id="sourcesArea" class="sources-section hidden"></div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

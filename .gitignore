@@ -1,0 +1,9 @@
+# Ignore virtual environments anywhere in the project
+**/venv/
+**/.venv/
+**/env/
+**/ENV/
+
+# Ignore environment variables and secrets anywhere in the project
+**/.env
+.env
